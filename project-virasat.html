@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virasat Vastra 3D Luxury Saree Showroom | Saumya Bansal - Growvia Solutions</title>
+    <meta name="description" content="Explore Virasat Vastra — an interactive 3D luxury Indian saree showroom engineered by Saumya Bansal (Growvia Solutions) using React 19, React Three Fiber, Three.js, GSAP ScrollTrigger and scroll-scrubbed boutique video.">
+    <link rel="canonical" href="https://growvia-solutions.vercel.app/project-virasat.html">
+    <link rel="icon" type="image/svg+xml" href="growvia-logo-purple-orange.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-charcoal);
+            font-family: 'Poppins', sans-serif;
+        }
+        .study-container {
+            max-width: 1400px;
+            margin: 120px auto 60px;
+            padding: 0 24px;
+        }
+        .study-wrapper-card {
+            background: white;
+            border: 1px solid var(--border-soft);
+            border-radius: 32px;
+            padding: 64px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+        }
+        .study-header {
+            margin-bottom: 48px;
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 32px;
+        }
+        .study-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background-color: rgba(242, 101, 34, 0.1);
+            color: var(--accent-gold);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .study-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-charcoal);
+            line-height: 1.15;
+        }
+        .study-intro {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+        .back-link-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 40px;
+            transition: transform 0.3s ease;
+        }
+        .back-link-custom:hover {
+            transform: translateX(-5px);
+        }
+        .grid-detail-sections {
+            display: grid;
+            grid-template-columns: 1.6fr 0.8fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .content-group {
+            margin-bottom: 48px;
+        }
+        .content-group h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-charcoal);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .content-group h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--accent-gold);
+            border-radius: 4px;
+        }
+        .content-group p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .meta-sidebar {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .meta-sidebar h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 12px;
+        }
+        .meta-list {
+            list-style: none;
+            padding: 0;
+        }
+        .meta-list li {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 12px;
+        }
+        .meta-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .meta-val {
+            font-weight: 700;
+            color: var(--text-charcoal);
+            font-size: 1rem;
+        }
+        .detailed-list {
+            list-style: none;
+            padding: 0;
+        }
+        .detailed-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .detailed-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-gold);
+            font-weight: 900;
+        }
+        .glow-pill-btn {
+            background-color: var(--accent-gold);
+            border: none;
+            border-radius: 999px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .glow-pill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(242, 101, 34, 0.3);
+        }
+        .border-pill-btn {
+            border: 2px solid;
+            border-radius: 999px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        .border-pill-btn:hover {
+            transform: translateY(-2px);
+        }
+        @media (max-width: 992px) {
+            .grid-detail-sections {
+                grid-template-columns: 1fr;
+            }
+            .study-wrapper-card {
+                padding: 32px 24px;
+            }
+            .study-header h1 {
+                font-size: 2.2rem;
+            }
+            .header-container {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 14px !important;
+                font-size: 0.85rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header navigation matching current site -->
+    <header class="app-header" style="position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-soft);">
+        <div class="header-container" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="logo" style="display: inline-flex; align-items: center; font-size: 1.4rem; font-weight: 800; text-decoration: none; color: var(--text-charcoal); letter-spacing: -0.4px;">
+                <span>Growvia <span style="color: var(--accent-gold); font-weight: 700;">Solutions</span><span style="color: var(--accent-gold);">.</span></span>
+            </a>
+            <nav class="nav-links" style="display: flex; gap: 24px;">
+                <a href="index.html#home" class="nav-link" style="text-decoration: none; color: var(--text-charcoal); font-weight: 500;">Home</a>
+                <a href="index.html#about" class="nav-link" style="text-decoration: none; color: var(--text-charcoal); font-weight: 500;">About us</a>
+                <a href="index.html#services" class="nav-link" style="text-decoration: none; color: var(--text-charcoal); font-weight: 500;">Services</a>
+                <a href="index.html#projects" class="nav-link active" style="text-decoration: none; color: var(--accent-gold); font-weight: 600;">Projects</a>
+                <a href="index.html#contact" class="nav-link" style="text-decoration: none; color: var(--text-charcoal); font-weight: 500;">Contact us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="study-container">
+        <a href="index.html#projects" class="back-link-custom">← Back to Projects</a>
+
+        <div class="study-wrapper-card">
+            
+            <div class="study-header">
+                <span class="study-badge">3D Luxury Fashion &amp; Heritage Saree Showcase</span>
+                <h1>09 — VIRASAT VASTRA — 3D Luxury Indian Saree Showroom</h1>
+                <p class="study-intro">Growvia Creative Lab Showcase — Scroll-Scrubbed Cinematic Boutique Video, Interactive 3D Silk Drape Studio, 360° WebGL Saree Vault, 7 Curated Collections, Lookbook &amp; Direct WhatsApp Saree Concierge</p>
+                <div style="margin-top: 24px; display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="https://virasat-vastra.vercel.app/" target="_blank" class="glow-pill-btn" style="padding: 12px 24px; font-size: 0.85rem; text-decoration: none; color: white;">Launch Live 3D Website <span>→</span></a>
+                    <a href="https://github.com/bansalsaumya/virasat-vastra" target="_blank" class="glow-pill-btn" style="padding: 12px 24px; font-size: 0.85rem; text-decoration: none; color: white; background-color: var(--text-charcoal);">View GitHub Repository <span>→</span></a>
+                    <a href="https://wa.me/917435967985?text=Hi%20Saumya!%20I%20saw%20your%20Virasat%20Vastra%203D%20Saree%20Website%20and%20want%20to%20discuss%20a%20similar%20project." target="_blank" class="border-pill-btn" style="padding: 12px 24px; font-size: 0.85rem; text-decoration: none; color: var(--text-charcoal); border-color: var(--text-charcoal);">Build a Similar 3D Site <span>→</span></a>
+                </div>
+                <div style="margin-top: 32px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-soft); box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                    <img src="assets/virasat-mockup.svg?v=1" fetchpriority="high" decoding="async" alt="Virasat Vastra Interactive 3D Luxury Saree Showroom Website by Growvia Solutions" style="width: 100%; height: auto; display: block;">
+                </div>
+            </div>
+
+            <div class="grid-detail-sections">
+                <div>
+                    <div class="content-group">
+                        <h2>The Concept &amp; Vision</h2>
+                        <p>
+                            <strong>VIRASAT VASTRA — "Sarees Woven With Culture"</strong> is a luxury 3D fashion and heritage textile showcase engineered at <strong>Growvia Solutions</strong>. Styled in a royal Darbar burgundy, antique gold and sandstone palette, it shows how saree boutiques, bridal houses and handloom brands can present Banarasi, Kanjivaram, Paithani, Patola and Bandhani collections as an immersive, showroom-like digital experience.
+                        </p>
+                        <p>
+                            Instead of a flat catalogue, visitors walk through a cinematic boutique: scroll drives the camera through the showroom frame by frame, sarees are presented in jharokha-arch galleries, and every product leads straight to a pre-filled WhatsApp enquiry — built with <strong>React 19</strong>, <strong>React Three Fiber / Three.js</strong>, and <strong>GSAP ScrollTrigger</strong>.
+                        </p>
+                    </div>
+
+                    <div class="content-group">
+                        <h2>Key Features Engineered</h2>
+                        <ul class="detailed-list">
+                            <li><strong>🎞️ Dual Scroll-Scrubbed Cinematic Videos (HTML5 Canvas + GSAP)</strong>: A 301-frame hero boutique walkthrough and a 241-frame "Living Looms, in Motion" chapter play forward and backward with the scroll, rendered on a high-DPI canvas with golden dust particles.</li>
+                            <li><strong>🧵 Interactive 3D Silk Drape Studio (React Three Fiber)</strong>: A real-time 3D silk cloth with wave motion and zari sheen, plus a "Change Look" switcher that swaps model, colour swatch and product details live.</li>
+                            <li><strong>🏛️ 360° WebGL Royal Archive Cylinder &amp; Concave Loom Arc</strong>: Drag- and scroll-driven 3D gallery of saree drapes, alongside an auto-gliding 3D CSS perspective carousel.</li>
+                            <li><strong>👑 Royal Silhouettes, Shahi Vivah Bridal &amp; Grand Celebrations</strong>: Jharokha-arch category cards, a bridal trousseau poster with polaroid product cards, and an expandable Royal Archive Vault accordion.</li>
+                            <li><strong>📚 Multi-Page Catalogue</strong>: Collections with filters and search, Lookbook with fullscreen zoom lightbox, Our Story chapters, Contact page and a product detail modal with blouse size and colour selection.</li>
+                            <li><strong>💬 WhatsApp Saree Concierge &amp; Shortlist</strong>: Every enquiry auto-builds a message with saree name, SKU, fabric, colour and blouse size; a shortlist drawer can send multiple sarees in one message.</li>
+                            <li><strong>⚡ Performance &amp; Mobile Optimisation</strong>: 53 MB of video frames compressed to ~22 MB, progressive 3-wave frame loading, lazy-loaded 3D and subpages via <code>React.lazy()</code>, immutable CDN caching, and a dedicated 360px phone layout.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-group">
+                        <h2>Architecture &amp; Execution Flow</h2>
+                        <div style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 16px; padding: 24px; text-align: center; margin-top: 15px;">
+                            <div style="font-weight: 800; color: #5c0a17; font-size: 1.1rem;">PAISLEY BROCADE CURTAIN INTRO &amp; BRAND CREST</div>
+                            <div style="color: var(--accent-gold); font-size: 1.2rem; margin: 6px 0;">↓</div>
+                            <div style="font-weight: 800; color: #5c0a17; font-size: 1.1rem;">SCROLL-SCRUBBED 3D BOUTIQUE WALKTHROUGH (301 FRAMES)</div>
+                            <div style="color: var(--accent-gold); font-size: 1.2rem; margin: 6px 0;">↓</div>
+                            <div style="font-weight: 800; color: #5c0a17; font-size: 1.1rem;">ROYAL SILHOUETTES + 360° WEBGL VAULT + BRIDAL TROUSSEAU</div>
+                            <div style="color: var(--accent-gold); font-size: 1.2rem; margin: 6px 0;">↓</div>
+                            <div style="font-weight: 800; color: #5c0a17; font-size: 1.1rem;">3D SILK DRAPE STUDIO &amp; "LIVING LOOMS" FILM CHAPTER</div>
+                            <div style="color: var(--accent-gold); font-size: 1.2rem; margin: 6px 0;">↓</div>
+                            <div style="font-weight: 800; color: #5c0a17; font-size: 1.1rem;">COLLECTIONS · LOOKBOOK · WHATSAPP SAREE ENQUIRY</div>
+                        </div>
+                    </div>
+
+                    <div class="content-group">
+                        <h2>Performance &amp; Capability Highlights</h2>
+                        <div style="margin-top: 15px; margin-bottom: 25px;">
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.05em;">Engineered for Luxury Storytelling, Fast Loading &amp; Mobile Enquiries.</span>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 15px;">
+                                <div style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 12px; padding: 20px;">
+                                    <div style="font-size: 2.2rem; font-weight: 800; color: #5c0a17; line-height: 1;">542 Frames</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-charcoal); margin-top: 8px;">Scroll-Scrubbed Video</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Hero walkthrough • Living Looms chapter</div>
+                                </div>
+                                <div style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 12px; padding: 20px;">
+                                    <div style="font-size: 2.2rem; font-weight: 800; color: #5c0a17; line-height: 1;">−59%</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-charcoal); margin-top: 8px;">Frame Payload</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">53.2 MB → 21.9 MB with FFmpeg</div>
+                                </div>
+                                <div style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 12px; padding: 20px;">
+                                    <div style="font-size: 2.2rem; font-weight: 800; color: #5c0a17; line-height: 1;">360° 3D</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-charcoal); margin-top: 8px;">WebGL Interactions</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Silk drape • Cylinder vault • Loom arc</div>
+                                </div>
+                                <div style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 12px; padding: 20px;">
+                                    <div style="font-size: 2.2rem; font-weight: 800; color: #5c0a17; line-height: 1;">7 Collections</div>
+                                    <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-charcoal); margin-top: 8px;">WhatsApp Commerce</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">SKU enquiries • Shortlist • Lookbook</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-group" style="background-color: var(--bg-light); border: 1px solid var(--border-soft); border-radius: 24px; padding: 32px; position: relative;">
+                        <span style="font-size: 3.5rem; color: rgba(198, 146, 20, 0.2); position: absolute; top: 10px; left: 20px; font-family: Georgia, serif; line-height: 1;">★</span>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--text-charcoal); margin-bottom: 16px; padding-left: 24px;">Want a Luxury 3D Website for Your Saree, Bridal or Fashion Brand?</h3>
+                        <p style="font-size: 0.98rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 20px;">
+                            From saree boutiques and bridal couture houses to jewellery and handloom labels, Growvia Solutions builds cinematic 3D web experiences that showcase craftsmanship and turn visitors into direct WhatsApp enquiries.
+                        </p>
+                        <div style="border-top: 1px solid var(--border-soft); padding-top: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <strong style="color: var(--text-charcoal); font-size: 0.95rem;">Saumya Bansal — Founder, Growvia Solutions</strong>
+                                <span style="display: block; font-size: 0.8rem; color: var(--text-muted);">3D Web Development • GSAP Animation • Technical SEO</span>
+                            </div>
+                            <a href="https://virasat-vastra.vercel.app/" target="_blank" class="glow-pill-btn" style="padding: 10px 20px; font-size: 0.85rem; text-decoration: none; color: white;">Try Live 3D Demo →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="meta-info">
+                    <div class="meta-sidebar">
+                        <h3>Project Info</h3>
+                        <ul class="meta-list">
+                            <li>
+                                <span class="meta-label">Project Type</span>
+                                <span class="meta-val">In-House 3D Concept &amp; Luxury Fashion Showcase (Growvia Creative Lab)</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Built By</span>
+                                <span class="meta-val">Saumya Bansal — Growvia Solutions</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Industry</span>
+                                <span class="meta-val">Luxury Sarees, Bridal Couture &amp; Indian Handloom Textiles</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Tech Stack</span>
+                                <span class="meta-val">React 19, React Three Fiber, Three.js, GSAP ScrollTrigger, Framer Motion, Vite, FFmpeg, Vercel</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Live Website</span>
+                                <span class="meta-val"><a href="https://virasat-vastra.vercel.app/" target="_blank" style="color: var(--accent-gold); text-decoration: none; font-weight: 700;">virasat-vastra.vercel.app ↗</a></span>
+                            </li>
+                            <li>
+                                <span class="meta-label">GitHub Repository</span>
+                                <span class="meta-val"><a href="https://github.com/bansalsaumya/virasat-vastra" target="_blank" style="color: var(--accent-gold); text-decoration: none; font-weight: 700;">github.com/bansalsaumya/virasat-vastra ↗</a></span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Interactive 3D Modes</span>
+                                <span class="meta-val">Scroll-Scrubbed Boutique Video • 3D Silk Drape • 360° Cylinder Vault • Concave Loom Arc</span>
+                            </li>
+                            <li>
+                                <span class="meta-label">Commerce Flow</span>
+                                <span class="meta-val">Collections Filter • Product Detail Modal • Shortlist Drawer • WhatsApp SKU Enquiry</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 32px; padding: 24px 32px; background: white; border: 1px solid var(--border-soft); border-radius: 20px;">
+            <a href="project-velluto.html" style="text-decoration: none; color: var(--text-charcoal); font-weight: 700;">← 08: Casa Velluto 3D Gelateria</a>
+            <a href="index.html#projects" style="text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;">All Projects</a>
+            <a href="project-roe.html" style="text-decoration: none; color: var(--accent-gold); font-weight: 700;">01: Aarohi Enterprise →</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="figma-footer" style="text-align: center; padding: 30px; border-top: 1px solid var(--border-soft); margin-top: 60px;">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 Growvia Solutions. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
